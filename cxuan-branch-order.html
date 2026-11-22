@@ -37,6 +37,7 @@ body{display:flex;flex-direction:column;height:100vh;overflow:hidden}
 .p-info{flex:1;min-width:0}
 .p-cx{font-size:10px;color:#0d9488;font-weight:600}
 .p-name{font-size:13px;color:#222;font-weight:500;line-height:1.3;margin-top:1px}
+.p-note{font-size:12px;color:#52636b;line-height:1.5;margin-top:4px;white-space:pre-wrap;overflow-wrap:anywhere}
 .p-vendor{font-size:10px;color:#999;margin-top:2px}
 .p-price{display:flex;justify-content:space-between;background:#f7f8fa;border-radius:6px;padding:5px 9px;margin-bottom:6px;font-size:11px}
 .p-price b{color:#444;font-weight:600}
@@ -469,6 +470,11 @@ const FILTER_ALIASES = Object.freeze({
   },
   cx933: { note: '六支組；數量按組計（1組＝6支）', terms: [] }
 });
+function productNoteHtml(p) {
+  const note = String(p.note == null ? '' : p.note).trim();
+  const escaped = note.replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  return note ? `\n          <div class="p-note">${escaped}</div>` : '';
+}
 function filterAliasNote(p) {
   return (FILTER_ALIASES[p.cx] || {}).note || '';
 }
@@ -504,7 +510,7 @@ function renderProducts(category='hot', search='') {
         <div class="p-icon">${p.cx}</div>
         <div class="p-info">
           <div class="p-cx">${p.cx}</div>
-          <div class="p-name">${p.name}</div>
+          <div class="p-name">${p.name}</div>${productNoteHtml(p)}
           ${filterAliasNote(p) ? `<div class="p-alias" style="font-size:12px;color:#52636b;line-height:1.5;margin-top:4px">${filterAliasNote(p)}</div>` : ''}
           <div class="p-vendor">📦 ${p.vendor}</div>
         </div>
