@@ -128,6 +128,8 @@ function cleanVendor(v) {
 }
 
 // 把定價庫 API 的列（cx / name / vendor / cost / retail）轉成目錄格式
+// 只用來搜尋的別名（不改顯示的品名）。2026-12-20：賀眾 UF-505（cx400）停產封掉，改叫 UF-515（cx402），搜「505」要找得到 515
+const SEARCH_ALIASES = { cx402: '賀眾UF-505濾芯 賀眾UF-505濾心 賀眾UF505濾芯 賀眾UF505濾心 賀眾505濾芯 賀眾505濾心' };
 function toCatalog(items) {
   const out = [];
   items.forEach(it => {
@@ -138,6 +140,7 @@ function toCatalog(items) {
     if (!s && !r) return;                       // 兩個價都沒有的列不顯示
     const seed = seedByCx[it.cx];
     const p = { n: `${it.cx}_${String(it.name || '').trim()}`, s, r, v: cleanVendor(it.vendor) };
+    if (SEARCH_ALIASES[it.cx]) p.a = SEARCH_ALIASES[it.cx];   // 搜尋別名（不顯示）
     if (seed && seed.i) p.i = seed.i;
     if (seed && seed.u) p.u = seed.u;   // 澄軒官網商品頁（只放 cxuan.com.tw）
     if (seed && seed.b) p.b = seed.b;   // 原廠／台灣總代理商品頁（2026-10-18 老闆：第三顆鈕改連原廠）
@@ -261,7 +264,7 @@ function render() {
   if (q) {
     const terms = q.split(/\s+/);
     filtered = filtered.filter(p => {
-      const text = (p.n + " " + p.v).toLowerCase();
+      const text = (p.n + " " + p.v + " " + (p.a || "")).toLowerCase();
       return terms.every(t => text.includes(t));
     });
   }

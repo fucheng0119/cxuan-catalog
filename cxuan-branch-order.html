@@ -468,7 +468,9 @@ const FILTER_ALIASES = Object.freeze({
     note: '俗稱：28吋碳纖維濾芯－UD2用（單支；買6支請填數量6）',
     terms: ['28吋碳纖維濾芯', '28吋碳纖維濾芯－UD2用', 'UD2濾芯', 'UD2用濾芯', '21L濾芯', '全屋淨淨軟一體濾芯']
   },
-  cx933: { note: '六支組；數量按組計（1組＝6支）', terms: [] }
+  cx933: { note: '六支組；數量按組計（1組＝6支）', terms: [] },
+  // 2026-12-20：賀眾 UF-505（cx400）停產封掉，改叫 UF-515；搜「505」要找得到 515。說明文字走定價庫 O 欄備註，這裡不重複
+  cx402: { note: '', terms: ['UF-505', '賀眾505濾芯', '賀眾UF-505濾芯'] }
 });
 function productNoteHtml(p) {
   const note = String(p.note == null ? '' : p.note).trim();
