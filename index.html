@@ -133,6 +133,7 @@ function toCatalog(items) {
   items.forEach(it => {
     if (!it || !it.cx) return;
     if (isRetiredVendor(it.vendor)) return;   // 3M／舒萬諾：與叫貨 LIFF 同樣不顯示
+    if (!it.vendor) return;                     // 負責廠商空白＝停產封掉（2026-12-20 老闆定；與叫貨 LIFF 的 p.vendor 條件一致）
     const s = Number(it.cost) || 0, r = Number(it.retail) || 0;
     if (!s && !r) return;                       // 兩個價都沒有的列不顯示
     const seed = seedByCx[it.cx];
