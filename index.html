@@ -130,6 +130,9 @@ function cleanVendor(v) {
 // 把定價庫 API 的列（cx / name / vendor / cost / retail）轉成目錄格式
 // 只用來搜尋的別名（不改顯示的品名）。2026-12-20：賀眾 UF-505（cx400）停產封掉，改叫 UF-515（cx402），搜「505」要找得到 515
 const SEARCH_ALIASES = { cx402: '賀眾UF-505濾芯 賀眾UF-505濾心 賀眾UF505濾芯 賀眾UF505濾心 賀眾505濾芯 賀眾505濾心' };
+// 黑名單品項（愛科 cx198～cx200、cx670～cx719、cx858；2026-12-23 老闆定）：卡片整排外部按鈕都不顯示
+// 用編號判斷，即時價格／快取／離線內建快照三種資料都吃得到，不會被定價庫資料蓋掉
+const NO_LINK_CX = new Set(['cx198', 'cx199', 'cx200', 'cx858', ...Array.from({ length: 50 }, (_, k) => 'cx' + (670 + k))]);
 function toCatalog(items) {
   const out = [];
   items.forEach(it => {
@@ -302,14 +305,14 @@ function render() {
             <div class="price-retail">${p.r ? p.r.toLocaleString() : '-'}</div>
           </div>
         </div>
-      </div>
+      </div>${NO_LINK_CX.has(p.n.split('_')[0]) ? '' : `
       <div class="actions">
         ${p.u ? `<a class="action" href="${escapeHtml(p.u)}" target="_blank" rel="noopener"><span class="action-emoji">🌐</span>官網</a>`
               : (p.m ? `<a class="action" href="${escapeHtml(p.m)}" target="_blank" rel="noopener"><span class="action-emoji">🛒</span>蝦皮</a>` : '')}
         <a class="action" href="${searchUrl(query, '')}" target="_blank" rel="noopener"><span class="action-emoji">🔍</span>Google</a>
         ${p.b ? `<a class="action" href="${escapeHtml(p.b)}" target="_blank" rel="noopener"><span class="action-emoji">🏭</span>原廠</a>`
               : `<a class="action" href="${searchUrl(query, 'image')}" target="_blank" rel="noopener"><span class="action-emoji">📷</span>圖片</a>`}
-      </div>
+      </div>`}
     </div>`;
   });
   listEl.innerHTML = html;
